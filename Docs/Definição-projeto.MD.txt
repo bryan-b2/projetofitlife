@@ -1,0 +1,134 @@
+Projeto: Sistema de Gestão para Academia FitLife
+1. Quem é o cliente e o que ele faz?
+
+A FitLife é uma academia fictícia que oferece musculação, aulas coletivas e acompanhamento físico para seus alunos.
+
+2. Qual problema ele tem hoje?
+
+A academia possui dificuldades para organizar os cadastros dos alunos, controlar os pagamentos e acompanhar os planos de matrícula, utilizando anotações e planilhas.
+
+3. O que o sistema vai resolver?
+
+O sistema permitirá cadastrar alunos, gerenciar planos, controlar pagamentos e consultar informações de maneira rápida e organizada.
+
+Nome do projeto: FitLife - Sistema de Gestão de Academia.
+
+
+
+
+1. Quem usa o Desktop?
+
+Os funcionários e administradores da academia utilizam o sistema Desktop para cadastrar alunos, gerenciar planos, controlar pagamentos e acompanhar matrículas.
+
+2. Quem usa o Web?
+
+Os alunos utilizam o sistema Web para realizar cadastros, consultar seus planos, verificar pagamentos e visualizar informações da academia.
+
+3. Como os dois sistemas se relacionam?
+
+Os dois sistemas compartilham o mesmo banco de dados, e conectam-se nele através da API. Quando um aluno realiza seu cadastro pelo site, as informações aparecem no sistema Desktop para que os funcionários possam confirmar e liberar sua matrícula. Da mesma forma, quando um funcionário atualiza um plano ou pagamento pelo Desktop, o aluno consegue visualizar as alterações no Web.
+
+Integração: Frontend Web + Frontend Desktop + Backend + Banco de Dados compartilhado.
+
+
+1. Requisitos funcionais (RF)
+Código	Requisito	Sistema
+RF01	O sistema deve permitir cadastrar novos alunos.	Web
+RF02	O sistema deve permitir que funcionários cadastrem, editem e excluam alunos.	Desktop
+RF03	O sistema deve permitir consultar os planos disponíveis da academia.	Web
+RF04	O sistema deve permitir que funcionários criem e gerenciem planos.	Desktop
+RF05	O sistema deve permitir consultar pagamentos e mensalidades.	Web
+RF06	O sistema deve permitir que funcionários registrem e atualizem pagamentos.	Desktop
+RF07	O sistema deve permitir que alunos consultem sua situação de matrícula.	Web
+RF08	O sistema deve permitir que funcionários aprovem e liberem matrículas.	Desktop
+RF09	O sistema deve permitir consultar os dados dos alunos cadastrados.	Ambos
+RF10	O sistema deve atualizar as informações nos dois sistemas utilizando o mesmo banco de dados.	Ambos
+
+2. Requisitos não funcionais (RNF)
+Código	Requisito	Sistema
+RNF01	O sistema deve utilizar MySql como banco de dados compartilhado.	Ambos
+RNF02	O sistema deve possuir interface simples e fácil de utilizar.	Ambos
+RNF03	O sistema deve proteger os dados dos usuários por meio de autenticação e controle de acesso.	Ambos
+RNF04	O sistema Web deve funcionar nos principais navegadores modernos.	Web
+RNF05	O sistema Desktop deve ser desenvolvido em C#.	Desktop
+
+
+
+
+1. Tabela: Aluno
+Armazena os dados dos alunos cadastrados.
+- idAluno (PK)
+- nome
+- cpf
+- email
+- telefone
+- senha
+- dataNascimento
+2. Tabela: Funcionario
+Armazena os dados dos funcionários da academia.
+- idFuncionario (PK)
+- nome
+- email
+- senha
+- cargo
+3. Tabela: Plano
+Armazena os planos oferecidos pela academia.
+- idPlano (PK)
+- nome
+- descricao
+- valor
+- duracao
+4. Tabela: Matricula
+Registra as matrículas dos alunos.
+- idMatricula (PK)
+- idAluno (FK)
+- idPlano (FK)
+- dataInicio
+- dataFim
+- status
+5. Tabela: Pagamento
+Armazena os pagamentos realizados pelos alunos.
+- idPagamento (PK)
+- idAluno (FK)
+- idMatricula (FK)
+- valor
+- dataPagamento
+- status
+- formaPagamento
+6. Tabela: AvaliacaoFisica
+Armazena informações sobre as avaliações físicas dos alunos.
+- idAvaliacao (PK)
+- idAluno (FK)
+- peso
+- altura
+- dataAvaliacao
+- observacoes
+7. Tabela: Modalidade
+Armazena as atividades oferecidas pela academia.
+- idModalidade (PK)
+- nome
+- descricao
+- horario
+8. Tabela: AlunoModalidade
+Relaciona os alunos às modalidades que praticam.
+- idAlunoModalidade (PK)
+- idAluno (FK)
+- idModalidade (FK)
+
+Relacionamentos principais
+- Um aluno pode possuir várias matrículas.
+- Um plano pode estar associado a várias matrículas.
+- Uma matrícula pode possuir vários pagamentos.
+- Um aluno pode ter várias avaliações físicas.
+- Um aluno pode participar de várias modalidades.
+- Uma modalidade pode ter vários alunos.
+
+
+Definição das tecnologias
+Projeto: FitLife - Sistema de Gestão de Academia
+Área	Tecnologia escolhida	Utilização
+Backend	.NET + C#	Desenvolver as regras de negócio do sistema.
+Desktop	Windows Forms + Guna UI2	Criar a interface utilizada pelos funcionários e administradores.
+Web	ASP.NET MVC + HTML, CSS, JavaScript e Bootstrap	Criar o site utilizado pelos alunos.
+Banco de dados	MySql + Prisma Armazenar e gerenciar os dados dos alunos, planos e pagamentos.
+API com Node.js	para fazer a comunicação entre os sistemas e o banco de dados.

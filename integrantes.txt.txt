@@ -1,0 +1,4 @@
+Projeto: FitLife - Sistema de Gestão de Academia
+Luiza	Frontend Web e Documentação	Criar as telas usando HTML, CSS e JavaScript e organizar a documentação.
+Kayki	Frontend Desktop e Testes	Desenvolver a interface desktop em C# e realizar testes das funcionalidades.
+Bryan	Backend e Banco de Dados	Desenvolver a API, criar as rotas, estruturar o banco de dados e implementar as operações SQL.
